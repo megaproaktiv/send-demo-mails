@@ -1,0 +1,42 @@
+# https://taskfile.dev
+
+version: "3"
+
+vars:
+  GREETING: Hello, World!
+
+tasks:
+  default:
+    cmds:
+      - task -l
+    silent: true
+
+  send1-dev:
+    desc: Send Mail 1 - IP Probleme dev
+    cmds:
+      - go run main.go 1 dev
+
+  send2-dev:
+    desc: Send Mail 2 - Änderung der Rechungsadresse dev
+    cmds:
+      - go run main.go 2 dev
+
+  send1-stage:
+    desc: Send Mail 1 - IP Probleme stage
+    cmds:
+      - go run main.go 1 stage
+
+  send2-stage:
+    desc: Send Mail 2 - Änderung der Rechungsadresse stage
+    cmds:
+      - go run main.go 2 stage
+
+  send1-prod:
+    desc: Send Mail 1 - IP Probleme prod
+    cmds:
+      - go run main.go 1 prod
+
+  send2-prod:
+    desc: Send Mail 2 - Änderung der Rechungsadresse prod
+    cmds:
+      - go run main.go 2 prod
